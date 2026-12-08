@@ -174,26 +174,10 @@ body:has(.hero) .nav-links a small {
   background: rgba(20, 15, 15, 0.6);
 }
 
-.hero__scroll {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 44px;
-  color: var(--paper);
-  font-family: 'Roboto Mono', monospace;
-  font-size: 0.8rem;
-  text-decoration: none;
-}
 
-.hero__arrow {
-  display: inline-block;
-  font-size: 1.4rem;
-  animation: bob 1.8s ease-in-out infinite;
-}
 
 body:has(.hero) .nav-links a:focus-visible,
-.hero__pause:focus-visible,
-.hero__scroll:focus-visible {
+.hero__pause:focus-visible {
   outline: 2px solid var(--paper);
   outline-offset: 4px;
 }
@@ -209,10 +193,6 @@ body:has(.hero) .nav-links a:focus-visible,
   to   { opacity: 1; }
 }
 
-@keyframes bob {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(6px); }
-}
 
 .rise { animation: rise 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
 .fade { animation: fadein 1.4s ease both; }
@@ -222,7 +202,7 @@ body:has(.hero) .nav-links a:focus-visible,
 .d4 { animation-delay: 0.8s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise, .fade, .hero__arrow, body:has(.hero) header { animation: none; }
+  .rise, .fade, body:has(.hero) header { animation: none; }
 }
 
 /* ===== MOBILE =====
@@ -285,9 +265,6 @@ body:has(.hero) .nav-links a:focus-visible,
     z-index: 2;
   }
 
-  .hero__scroll {
-    display: none;
-  }
 
   body:has(.hero) .nav-links {
     order: 2;
